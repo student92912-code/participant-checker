@@ -34,9 +34,9 @@
     .result{display:none;margin-top:18px;padding:16px;border-radius:14px}.result.visible{display:block}.result.loading{border:1px solid #bfdbfe;background:#eff6ff;color:var(--blue-dark)}.result.found{border:1px solid #bbf7d0;background:var(--green-bg);color:var(--green)}.result.not-found{border:1px solid #fecaca;background:var(--danger-bg);color:var(--danger)}
     .result-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:17px;font-weight:900}.result-icon{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;flex:0 0 auto;border-radius:9px;background:rgba(255,255,255,.72);font-size:17px}.result-message{margin:0;font-size:13px;line-height:1.5}
     .participant-details{display:grid;gap:7px;margin-top:11px}.participant-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding-top:8px;border-top:1px solid rgba(22,101,52,.14)}.participant-label{font-size:12px;font-weight:700;opacity:.78}.participant-value{overflow-wrap:anywhere;font-size:14px;font-weight:800}
-    #check-again-button{display:none;width:100%;min-height:44px;margin-top:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--text);font-weight:750;cursor:pointer}#check-again-button.visible{display:block}.privacy-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:11px;line-height:1.5}
+    #save-result-button,#check-again-button{display:none;width:100%;min-height:44px;margin-top:12px;border-radius:10px;font-weight:750;cursor:pointer}#save-result-button.visible,#check-again-button.visible{display:block}#save-result-button{border:1px solid #15803d;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 6px 14px rgba(22,163,74,.2)}#save-result-button:disabled{opacity:.65;cursor:not-allowed}#check-again-button{border:1px solid #cbd5e1;background:#fff;color:var(--text)}.privacy-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:11px;line-height:1.5}
     .spinner{display:inline-block;width:19px;height:19px;flex:0 0 auto;border:3px solid rgba(37,99,235,.23);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:600px){body{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}.app{max-width:none;margin:0;border-radius:16px}.hero{padding:22px 16px 20px}.header-icon{width:54px;height:54px;margin-bottom:10px;font-size:28px}h1{font-size:25px;line-height:1.2}.subtitle{max-width:100%;font-size:15px;line-height:1.45}.content{padding:18px 15px 20px}.input-label{font-size:16px}.input-help{font-size:13px}.form-row{grid-template-columns:1fr;gap:10px}#participant-id{height:54px;padding:11px 14px;font-size:18px}#check-button{width:100%;min-width:0;height:52px;font-size:16px}.result{margin-top:16px;padding:15px}.result-heading{font-size:18px}.result-message{font-size:14px}.participant-row{grid-template-columns:92px minmax(0,1fr)}.participant-label{font-size:13px}.participant-value{font-size:15px}#check-again-button{min-height:50px;font-size:15px}.privacy-note{font-size:12px}}
+    @media(max-width:600px){body{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}.app{max-width:none;margin:0;border-radius:16px}.hero{padding:22px 16px 20px}.header-icon{width:54px;height:54px;margin-bottom:10px;font-size:28px}h1{font-size:25px;line-height:1.2}.subtitle{max-width:100%;font-size:15px;line-height:1.45}.content{padding:18px 15px 20px}.input-label{font-size:16px}.input-help{font-size:13px}.form-row{grid-template-columns:1fr;gap:10px}#participant-id{height:54px;padding:11px 14px;font-size:18px}#check-button{width:100%;min-width:0;height:52px;font-size:16px}.result{margin-top:16px;padding:15px}.result-heading{font-size:18px}.result-message{font-size:14px}.participant-row{grid-template-columns:92px minmax(0,1fr)}.participant-label{font-size:13px}.participant-value{font-size:15px}#save-result-button,#check-again-button{min-height:50px;font-size:15px}.privacy-note{font-size:12px}}
     @media(max-width:360px){h1{font-size:22px}.subtitle{font-size:14px}.content{padding:16px 13px 18px}.participant-row{grid-template-columns:80px minmax(0,1fr);gap:7px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
@@ -58,11 +58,13 @@
         </div>
       </form>
       <div id="result" class="result" aria-live="polite"></div>
+      <button id="save-result-button" type="button">Lưu ảnh kết quả</button>
       <button id="check-again-button" type="button">Kiểm tra mã khác</button>
       <p class="privacy-note">Hệ thống chỉ tra cứu từng mã chính xác và không hiển thị toàn bộ danh sách người tham gia.</p>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script>
     "use strict";
 
@@ -74,9 +76,11 @@
     const participantInput = document.getElementById("participant-id");
     const checkButton = document.getElementById("check-button");
     const result = document.getElementById("result");
+    const saveResultButton = document.getElementById("save-result-button");
     const checkAgainButton = document.getElementById("check-again-button");
 
     form.addEventListener("submit", handleParticipantCheck);
+    saveResultButton.addEventListener("click", saveResultImage);
     checkAgainButton.addEventListener("click", resetParticipantForm);
 
     async function handleParticipantCheck(event) {
@@ -184,6 +188,7 @@
       appendParticipantRow(details, "Bộ phận", participant.department || "-");
       appendParticipantRow(details, "Trạng thái", "Đã có trong danh sách rút thăm");
       result.appendChild(details);
+      saveResultButton.classList.add("visible");
       checkAgainButton.classList.add("visible");
     }
 
@@ -195,6 +200,7 @@
       messageElement.className = "result-message";
       messageElement.textContent = message;
       result.appendChild(messageElement);
+      saveResultButton.classList.remove("visible");
       checkAgainButton.classList.add("visible");
     }
 
@@ -223,9 +229,75 @@
       container.appendChild(row);
     }
 
+
+    async function saveResultImage() {
+      if (typeof html2canvas !== "function") {
+        displayMessage("not-found", "!", "Không thể lưu ảnh", "Thư viện tạo ảnh chưa tải được. Vui lòng kiểm tra Internet và thử lại.");
+        return;
+      }
+
+      const app = document.querySelector(".app");
+      const originalText = saveResultButton.textContent;
+      saveResultButton.disabled = true;
+      saveResultButton.textContent = "Đang tạo ảnh...";
+
+      /* Hide action buttons from the saved image. */
+      saveResultButton.style.display = "none";
+      checkAgainButton.style.display = "none";
+
+      try {
+        const canvas = await html2canvas(app, {
+          backgroundColor: "#ffffff",
+          scale: Math.min(2, window.devicePixelRatio || 1),
+          useCORS: true,
+          logging: false,
+          scrollX: 0,
+          scrollY: -window.scrollY
+        });
+
+        const fileName = "ket-qua-kiem-tra-" +
+          String(participantInput.value || "participant").replace(/[^A-Z0-9._-]/gi, "_") +
+          ".png";
+
+        canvas.toBlob(async blob => {
+          if (!blob) throw new Error("Không tạo được tệp ảnh.");
+          const file = new File([blob], fileName, { type: "image/png" });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: "Kết quả kiểm tra thông tin tham gia"
+              });
+              return;
+            } catch (error) {
+              if (error && error.name === "AbortError") return;
+            }
+          }
+
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = fileName;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, "image/png");
+      } catch (error) {
+        window.alert("Không thể lưu ảnh kết quả. Vui lòng chụp màn hình bằng chức năng của điện thoại.");
+      } finally {
+        saveResultButton.style.display = "";
+        checkAgainButton.style.display = "";
+        saveResultButton.disabled = false;
+        saveResultButton.textContent = originalText;
+      }
+    }
+
     function resetParticipantForm() {
       result.className = "result";
       result.innerHTML = "";
+      saveResultButton.classList.remove("visible");
       checkAgainButton.classList.remove("visible");
       participantInput.value = "";
       participantInput.disabled = false;
