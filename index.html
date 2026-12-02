@@ -39,12 +39,12 @@
       </div>
       <div class="header-icon" aria-hidden="true">✓</div>
       <h1 id="page-title">Kiểm tra thông tin tham gia</h1>
-      <p id="page-subtitle" class="subtitle">Nhập mã nhân viên hoặc mã tham gia để kiểm tra thông tin của bạn trong danh sách rút thăm may mắn.</p>
+      <p id="page-subtitle" class="subtitle">Nhập mã nhân viên để kiểm tra thông tin của bạn trong danh sách rút thăm may mắn.</p>
     </header>
     <section class="content">
       <form id="participant-form" novalidate>
-        <label id="participant-label" for="participant-id" class="input-label">Mã nhân viên / Mã tham gia</label>
-        <p id="participant-help" class="input-help">Vui lòng nhập đúng mã đã được Ban tổ chức cung cấp.</p>
+        <label id="participant-label" for="participant-id" class="input-label">Mã nhân viên</label>
+        <p id="participant-help" class="input-help">Vui lòng nhập đúng mã nhân viên được cung cấp.</p>
         <div class="form-row">
           <input id="participant-id" type="text" maxlength="50" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="nhập mã nhân viên tại đây" required>
           <button id="check-button" type="submit">Kiểm tra</button>
@@ -67,10 +67,10 @@
     const translations = {
       vi: {
         documentTitle:"Kiểm tra thông tin tham gia", description:"Kiểm tra thông tin tham gia chương trình rút thăm may mắn",
-        title:"Kiểm tra thông tin tham gia", subtitle:"Nhập mã nhân viên hoặc mã tham gia để kiểm tra thông tin của bạn trong danh sách rút thăm may mắn.",
-        label:"Mã nhân viên / Mã tham gia", help:"Vui lòng nhập đúng mã đã được Ban tổ chức cung cấp.", placeholder:"nhập mã nhân viên tại đây", check:"Kiểm tra",
+        title:"Kiểm tra thông tin tham gia", subtitle:"Nhập mã nhân viên để kiểm tra thông tin của bạn trong danh sách rút thăm may mắn.",
+        label:"Mã nhân viên", help:"Vui lòng nhập đúng mã nhân viên đã được cung cấp.", placeholder:"nhập mã nhân viên tại đây", check:"Kiểm tra",
         save:"Lưu ảnh kết quả", checkAnother:"Kiểm tra mã khác", privacy:"Hệ thống chỉ tra cứu từng mã chính xác và không hiển thị toàn bộ danh sách người tham gia.",
-        emptyTitle:"Chưa có mã để kiểm tra", emptyMessage:"Vui lòng nhập mã nhân viên hoặc mã tham gia.", configTitle:"Chưa cấu hình hệ thống", configMessage:"Quản trị viên cần thay API_URL bằng đường dẫn /exec của Google Apps Script.",
+        emptyTitle:"Chưa có mã để kiểm tra", emptyMessage:"Vui lòng nhập mã nhân viên.", configTitle:"Chưa cấu hình hệ thống", configMessage:"Quản trị viên cần thay API_URL bằng đường dẫn /exec của Google Apps Script.",
         loading:"Đang kiểm tra thông tin...", confirmed:"Đã xác nhận thông tin", foundMessage:"Thông tin của bạn đã có trong danh sách tham gia.", notFoundTitle:"Chưa tìm thấy thông tin", notFoundMessage:"Chưa tìm thấy mã này trong danh sách.",
         connectionTitle:"Không thể kết nối", connectionMessage:"Vui lòng kiểm tra kết nối Internet và thử lại. Nếu lỗi vẫn tiếp tục, hãy liên hệ Ban tổ chức.",
         code:"Mã", fullName:"Họ và tên", department:"Bộ phận", status:"Trạng thái", statusValue:"Đã có trong danh sách rút thăm",
@@ -78,10 +78,10 @@
       },
       en: {
         documentTitle:"Participant Registration Check", description:"Check participant information for the lucky draw program",
-        title:"Participant Registration Check", subtitle:"Enter your employee ID or participant ID to check your information in the lucky draw list.",
-        label:"Employee ID / Participant ID", help:"Please enter the exact ID provided by the Event Organizing Team.", placeholder:"input your staff ID here", check:"Check ID",
+        title:"Participant Registration Check", subtitle:"Enter your employee ID to check your information in the lucky draw list.",
+        label:"Employee ID", help:"Please enter the exact ID provided.", placeholder:"input your staff ID here", check:"Check ID",
         save:"Save Result Image", checkAnother:"Check Another ID", privacy:"The system checks one exact ID at a time and does not display the full participant list.",
-        emptyTitle:"No ID entered", emptyMessage:"Please enter your employee ID or participant ID.", configTitle:"System not configured", configMessage:"The administrator must replace API_URL with the Google Apps Script /exec URL.",
+        emptyTitle:"No ID entered", emptyMessage:"Please enter your employee ID.", configTitle:"System not configured", configMessage:"The administrator must replace API_URL with the Google Apps Script /exec URL.",
         loading:"Checking your information...", confirmed:"Registration Confirmed", foundMessage:"Your information is included in the participant list.", notFoundTitle:"Information Not Found", notFoundMessage:"This ID was not found in the participant list.",
         connectionTitle:"Unable to Connect", connectionMessage:"Please check your internet connection and try again. If the problem continues, contact the Event Organizing Team.",
         code:"ID", fullName:"Full name", department:"Department", status:"Status", statusValue:"Included in the lucky draw list",
