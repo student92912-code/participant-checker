@@ -20,6 +20,7 @@
     #participant-id{width:100%;min-width:0;height:50px;padding:10px 13px;border:1px solid #cbd5e1;border-radius:11px;background:#f8fafc;color:var(--text);font-size:17px;font-weight:700;text-transform:uppercase}#participant-id:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
     #check-button{min-width:112px;height:50px;padding:9px 16px;border:1px solid var(--blue-dark);border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 7px 16px rgba(37,99,235,.22)}#check-button:active:not(:disabled){transform:translateY(1px)}#check-button:disabled,#participant-id:disabled{cursor:not-allowed;opacity:.65}
     .result{display:none;margin-top:18px;padding:16px;border-radius:14px}.result.visible{display:block}.result.loading{border:1px solid #bfdbfe;background:#eff6ff;color:var(--blue-dark)}.result.found{border:1px solid #bbf7d0;background:var(--green-bg);color:var(--green)}.result.not-found{border:1px solid #fecaca;background:var(--danger-bg);color:var(--danger)}.result-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:17px;font-weight:900}.result-icon{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;flex:0 0 auto;border-radius:9px;background:rgba(255,255,255,.72);font-size:17px}.result-message{margin:0;font-size:13px;line-height:1.5}
+    .registration-success{color:#15803d;font-weight:900}.registration-existing{color:#b45309;font-weight:900}
     .participant-details{display:grid;gap:7px;margin-top:11px}.participant-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding-top:8px;border-top:1px solid rgba(22,101,52,.14)}.participant-label{font-size:12px;font-weight:700;opacity:.78}.participant-value{overflow-wrap:anywhere;font-size:14px;font-weight:800}
     #save-result-button,#check-again-button{display:none;width:100%;min-height:44px;margin-top:12px;border-radius:10px;font-weight:750;cursor:pointer}#save-result-button.visible,#check-again-button.visible{display:block}#save-result-button{border:1px solid #15803d;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 6px 14px rgba(22,163,74,.2)}#save-result-button:disabled{opacity:.65;cursor:not-allowed}#check-again-button{border:1px solid #cbd5e1;background:#fff;color:var(--text)}.privacy-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:11px;line-height:1.5}
     .scan-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:var(--blue-dark);font-weight:800;cursor:pointer}.scan-button:hover{background:#eff6ff}.scan-icon{font-size:20px}
@@ -81,7 +82,7 @@
   <script>
     "use strict";
 
-    const API_URL = "https://script.google.com/macros/s/AKfycbzH9RNp8_EgK52GohN-jHxzvcpoN_cspLEb-NE1GDPnd6Svir49kv__4caeh4DJASXY/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzH9z2t30C96ElY50QFcj9EZW1J1sBmXild6U5XmXTYkYfs7Em64nRuGkeWBBBY2hsn/exec";
     const REQUEST_TIMEOUT_MS = 12000;
 
     const translations = {
@@ -93,7 +94,7 @@
         emptyTitle:"Chưa có mã để kiểm tra", emptyMessage:"Vui lòng nhập mã nhân viên hoặc mã tham gia.", configTitle:"Chưa cấu hình hệ thống", configMessage:"Quản trị viên cần thay API_URL bằng đường dẫn /exec của Google Apps Script.",
         loading:"Đang kiểm tra thông tin...", confirmed:"Đã xác nhận thông tin", foundMessage:"Thông tin của bạn đã có trong danh sách tham gia.", notFoundTitle:"Chưa tìm thấy thông tin", notFoundMessage:"Chưa tìm thấy mã này trong danh sách.",
         connectionTitle:"Không thể kết nối", connectionMessage:"Vui lòng kiểm tra kết nối Internet và thử lại. Nếu lỗi vẫn tiếp tục, hãy liên hệ Ban tổ chức.",
-        code:"Mã", fullName:"Họ và tên", department:"Bộ phận", status:"Trạng thái", statusValue:"Đã có trong danh sách rút thăm",
+        code:"Mã", fullName:"Họ và tên", department:"Bộ phận", status:"Trạng thái", statusValue:"Đã có trong danh sách rút thăm", registrationStatus:"Đăng ký", registeredNow:"Đăng ký thành công", alreadyRegistered:"Đã đăng ký trước đó", registrationNumber:"Số thứ tự", registrationTime:"Thời gian đăng ký", registeredMessage:"Thông tin của bạn đã được ghi nhận đăng ký thành công.", alreadyRegisteredMessage:"ID này đã được đăng ký trước đó. Hệ thống không tạo thêm dòng trùng.",
         saveUnavailableTitle:"Không thể lưu ảnh", saveUnavailableMessage:"Thư viện tạo ảnh chưa tải được. Vui lòng kiểm tra Internet và thử lại.", creatingImage:"Đang tạo ảnh...", shareTitle:"Kết quả kiểm tra thông tin tham gia", imageError:"Không thể lưu ảnh kết quả. Vui lòng chụp màn hình bằng chức năng của điện thoại."
       },
       en: {
@@ -104,7 +105,7 @@
         emptyTitle:"No ID entered", emptyMessage:"Please enter your employee ID or participant ID.", configTitle:"System not configured", configMessage:"The administrator must replace API_URL with the Google Apps Script /exec URL.",
         loading:"Checking your information...", confirmed:"Registration Confirmed", foundMessage:"Your information is included in the participant list.", notFoundTitle:"Information Not Found", notFoundMessage:"This ID was not found in the participant list.",
         connectionTitle:"Unable to Connect", connectionMessage:"Please check your internet connection and try again. If the problem continues, contact the Event Organizing Team.",
-        code:"ID", fullName:"Full name", department:"Department", status:"Status", statusValue:"Included in the lucky draw list",
+        code:"ID", fullName:"Full name", department:"Department", status:"Status", statusValue:"Included in the lucky draw list", registrationStatus:"Registration", registeredNow:"Successfully registered", alreadyRegistered:"Previously registered", registrationNumber:"Registration No.", registrationTime:"Registration time", registeredMessage:"Your registration has been recorded successfully.", alreadyRegisteredMessage:"This ID was registered previously. No duplicate record was created.",
         saveUnavailableTitle:"Unable to Save Image", saveUnavailableMessage:"The image library could not be loaded. Please check your internet connection and try again.", creatingImage:"Creating image...", shareTitle:"Participant registration check result", imageError:"Unable to save the result image. Please use your phone's screenshot function."
       }
     };
@@ -159,7 +160,7 @@
 
     function renderLastView(){
       if(lastView.type==="loading") showLoadingResult();
-      else if(lastView.type==="found") displayParticipant(lastView.participant,lastView.serverMessage,false);
+      else if(lastView.type==="found") displayParticipant(lastView.participant,lastView.registration||null,false);
       else if(lastView.type==="message") displayMessage(lastView.style,"!",lastView.titleKey,lastView.messageKey,false);
     }
 
@@ -220,7 +221,7 @@
       try{
         const response=await requestParticipant(participantId);
         setCheckingState(false);
-        if(response&&response.found===true&&response.participant) displayParticipant(response.participant,response.message);
+        if(response&&response.found===true&&response.participant) displayParticipant(response.participant,response.registration||null);
         else displayMessage("not-found","!","notFoundTitle","notFoundMessage");
       }catch(error){setCheckingState(false);displayMessage("not-found","!","connectionTitle","connectionMessage")}
     }
@@ -239,11 +240,38 @@
     function setCheckingState(checking){participantInput.disabled=checking;checkButton.disabled=checking;if(checking){lastView={type:"loading"};showLoadingResult()}}
     function showLoadingResult(){result.innerHTML="";result.className="result visible loading";const heading=document.createElement("div");heading.className="result-heading";const spinner=document.createElement("span");spinner.className="spinner";const text=document.createElement("span");text.textContent=t("loading");heading.append(spinner,text);result.appendChild(heading);saveResultButton.classList.remove("visible");checkAgainButton.classList.remove("visible")}
 
-    function displayParticipant(participant,serverMessage,remember=true){
-      if(remember)lastView={type:"found",participant,serverMessage};
-      result.innerHTML="";result.className="result visible found";appendResultHeading("✓",t("confirmed"));
-      const messageElement=document.createElement("p");messageElement.className="result-message";messageElement.textContent=t("foundMessage");result.appendChild(messageElement);
-      const details=document.createElement("div");details.className="participant-details";appendParticipantRow(details,t("code"),participant.id);appendParticipantRow(details,t("fullName"),participant.name);appendParticipantRow(details,t("department"),participant.department||"-");appendParticipantRow(details,t("status"),t("statusValue"));result.appendChild(details);saveResultButton.classList.add("visible");checkAgainButton.classList.add("visible")
+    function displayParticipant(participant,registration,remember=true){
+      if(remember)lastView={type:"found",participant,registration};
+      result.innerHTML="";
+      result.className="result visible found";
+      appendResultHeading("✓",t("confirmed"));
+
+      const messageElement=document.createElement("p");
+      messageElement.className="result-message";
+      if(registration&&registration.registered===true) messageElement.textContent=t("registeredMessage");
+      else if(registration&&registration.alreadyRegistered===true) messageElement.textContent=t("alreadyRegisteredMessage");
+      else messageElement.textContent=t("foundMessage");
+      result.appendChild(messageElement);
+
+      const details=document.createElement("div");
+      details.className="participant-details";
+      appendParticipantRow(details,t("code"),participant.id);
+      appendParticipantRow(details,t("fullName"),participant.name);
+      appendParticipantRow(details,t("department"),participant.department||"-");
+      appendParticipantRow(details,t("status"),t("statusValue"));
+
+      if(registration){
+        let registrationText="-",registrationClass="";
+        if(registration.registered===true){registrationText=t("registeredNow");registrationClass="registration-success"}
+        else if(registration.alreadyRegistered===true){registrationText=t("alreadyRegistered");registrationClass="registration-existing"}
+        appendParticipantRow(details,t("registrationStatus"),registrationText,registrationClass);
+        appendParticipantRow(details,t("registrationNumber"),registration.no||"-");
+        appendParticipantRow(details,t("registrationTime"),registration.registerTime||"-");
+      }
+
+      result.appendChild(details);
+      saveResultButton.classList.add("visible");
+      checkAgainButton.classList.add("visible");
     }
 
     function displayMessage(type,icon,titleKey,messageKey,remember=true){
@@ -252,7 +280,7 @@
     }
 
     function appendResultHeading(iconText,title){const heading=document.createElement("div");heading.className="result-heading";const icon=document.createElement("span");icon.className="result-icon";icon.textContent=iconText;const text=document.createElement("span");text.textContent=title;heading.append(icon,text);result.appendChild(heading)}
-    function appendParticipantRow(container,label,value){const row=document.createElement("div");row.className="participant-row";const key=document.createElement("div");key.className="participant-label";key.textContent=label;const val=document.createElement("div");val.className="participant-value";val.textContent=String(value||"-");row.append(key,val);container.appendChild(row)}
+    function appendParticipantRow(container,label,value,valueClass=""){const row=document.createElement("div");row.className="participant-row";const key=document.createElement("div");key.className="participant-label";key.textContent=label;const val=document.createElement("div");val.className="participant-value";if(valueClass)val.classList.add(valueClass);val.textContent=String(value||"-");row.append(key,val);container.appendChild(row)}
 
     async function saveResultImage(){
       if(typeof html2canvas!=="function"){displayMessage("not-found","!","saveUnavailableTitle","saveUnavailableMessage");return}
